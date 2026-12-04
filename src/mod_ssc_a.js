@@ -470,7 +470,29 @@ questions: [
   <p>$J_3$: $(4s^2 + 6s + 8)\theta_3 - 2s\theta_2 = 0 \Rightarrow \theta_2 = \dfrac{4s^2+6s+8}{2s}\theta_3$.</p>
   <p>$(s+1)(4s^2+6s+8)\theta_3 - 2s\theta_3 = 2F \Rightarrow (4s^3 + 10s^2 + 12s + 8)\theta_3 = 2F$</p>
   <p>$$\frac{\theta_3}{F} = \frac{1}{2s^3 + 5s^2 + 6s + 4}$$</p>`,
-  ans:"1/(2s³ + 5s² + 6s + 4)", prov:"Worked by Claude (gears and input shaft taken as massless) and checked in code. The posted solution doesn't cover this question."}
+  ans:"1/(2s³ + 5s² + 6s + 4)", prov:"Worked by Claude (gears and input shaft taken as massless) and checked in code. The posted solution doesn't cover this question."},
+ {src:"Additional Gears Examples Q1", fig:"ssc_gx1", see:[2,3], q:R`Torque $T(t)$ drives gear $N_1 = 25$ on a massless shaft. Gear $N_2 = 50$ drives $J = 2$ kg·m², which has a 4 N·m·s/rad damper and a 10 N·m/rad spring to the wall. Find $\Theta_2(s)/T(s)$.`,
+  hint:"Input shaft has no inertia, so the gear passes all of T: the N₂ shaft sees (N₂/N₁)T = 2T.",
+  sol:R`<p>Shaft 1 has $J = 0$, so $T_{g1} = T$. Gear 2 torque: $T_{g2} = \dfrac{N_2}{N_1}T_{g1} = \dfrac{50}{25}T = 2T$.</p>
+  <p>Load: $(2s^2 + 4s + 10)\Theta_2 = 2T$</p>
+  $$\frac{\Theta_2}{T} = \frac{2}{2s^2+4s+10} = \frac{1}{s^2+2s+5}$$`,
+  ans:"1/(s² + 2s + 5)", prov:"Follows the hand-written worked solution (TT T3); checked in code."},
+ {src:"Additional Gears Examples Q2", fig:"ssc_gx2", see:[2,1], q:R`Torque $T(t)$ acts on $J_1 = 1$ kg·m², which has a 1 N·m·s/rad damper to the wall and carries gear $N_1 = 10$. Gear $N_2 = 30$ drives $J_2 = 9$ kg·m² with a 9 N·m·s/rad damper and a 36 N·m/rad spring to the wall. Find $\Theta_2(s)/T(s)$.`,
+  hint:"Write shaft 1 with the unknown gear torque T_g1, then use T_g2 = 3T_g1 and θ₁ = 3θ₂ to eliminate it.",
+  sol:R`<p>Shaft 1: $(s^2 + s)\Theta_1 + T_{g1} = T$. Shaft 2: $(9s^2 + 9s + 36)\Theta_2 = T_{g2}$.</p>
+  <p>Gears: $T_{g2} = \dfrac{N_2}{N_1}T_{g1} = 3T_{g1}$ and $\Theta_1 = \dfrac{N_2}{N_1}\Theta_2 = 3\Theta_2$.</p>
+  <p>So $T_{g1} = T - 3(s^2+s)\Theta_2$ and $(9s^2+9s+36)\Theta_2 = 3T - (9s^2+9s)\Theta_2$:</p>
+  $$(18s^2+18s+36)\Theta_2 = 3T \;\Rightarrow\; \frac{\Theta_2}{T} = \frac{3}{18s^2+18s+36} = \frac{1/6}{s^2+s+2}$$
+  <p>Same result by reflection: $J_1$ and its damper appear on shaft 2 multiplied by $(N_2/N_1)^2 = 9$, giving $J = 9 + 9$, $D = 9 + 9$, $K = 36$, input $3T$.</p>`,
+  ans:"(1/6)/(s² + s + 2)", prov:"Follows the hand-written worked solution (TT T3); checked in code."},
+ {src:"Additional Gears Examples Q3", fig:"ssc_gx3", see:[2,1], q:R`Torque $T(t)$ drives gear $N_1 = 10$ on a massless shaft. Gear $N_2 = 20$ drives $J_2 = 1$ kg·m² (2 N·m·s/rad damper to ground). A 4 N·m/rad spring couples $J_2$ to $J_3 = 2$ kg·m², which has a 4 N·m/rad spring to the wall. Find $\Theta_3(s)/T(s)$.`,
+  hint:"The N₂ shaft sees 2T. Then two coupled inertias joined by the 4 N·m/rad spring.",
+  sol:R`<p>$T_{g2} = \dfrac{20}{10}T = 2T$.</p>
+  <p>$J_2$: $(s^2 + 2s + 4)\Theta_2 - 4\Theta_3 = 2T$.</p>
+  <p>$J_3$: $(2s^2 + 8)\Theta_3 = 4\Theta_2 \Rightarrow \Theta_2 = \dfrac{s^2+4}{2}\Theta_3$.</p>
+  <p>Substitute: $\left[\tfrac12(s^2+2s+4)(s^2+4) - 4\right]\Theta_3 = 2T$, i.e. $(2s^4 + 4s^3 + 16s^2 + 16s + 16)\Theta_3 = 8T$:</p>
+  $$\frac{\Theta_3}{T} = \frac{4}{s^4+2s^3+8s^2+8s+8}$$`,
+  ans:"4/(s⁴ + 2s³ + 8s² + 8s + 8)", prov:"Follows the hand-written worked solution (TT T3); checked in code."}
 ],
 traps: [
  "Torque ratio is N₂/N₁ but angle ratio is N₁/N₂. They're inverses.",

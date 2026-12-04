@@ -90,6 +90,6 @@ if (lin) lin.lectures += ". Not in the 2026/27 exam-advice topic list";
 T.tutorials = (T.tutorials || []).concat([
   { id: "ce", short: "CE", title: "Final Class Example (mock paper)", note: "Hand-written solutions posted",
     paper: { re: R`Class Example` },
-    intro: R`Mock paper from the last class, built from old EE207 questions; Q1 and Q2 match the 2025/26 exam. Lecturer's 2026/27 advice: Q1 (50) is compulsory and has no digital systems; do any two of Q2–Q4 (best two count); Q4 is digital and "probably the easiest". Questions are old EE207 ones with new numbers, but circuits, mechanical systems and block diagrams can be any system. No zero-state or total state-space response, and companion form is the only canonical form asked.` }
+    intro: R`Mock paper from the last class, built from old EE207 questions; Q1 and Q2 match the 2025/26 exam. Lecturer's 2026/27 advice: Q1 (50) is compulsory and has no digital systems; do any two of Q2–Q4 (best two count); Q4 is digital and "probably the easiest". Questions are old EE207 ones with new numbers, but circuits, mechanical systems and block diagrams can be any system. No zero-state or total state-space response. The updated advice slides say all types of state space can be asked (an earlier version said only companion form).` }
 ]);
 })();
