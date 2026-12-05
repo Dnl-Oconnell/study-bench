@@ -560,7 +560,7 @@ function drill(mid){
   let h = subnav(mid,"mcq") + `<div class="band" style="--mc:var(${m.color})"><div class="wrap">
     <nav class="crumbs"><a href="#${mid}">${m.code}</a><span>/</span><span>MCQ drill</span></nav>
     <span class="plateid">Target range</span>
-    <h1>Past-paper MCQ drill</h1><p class="lede">Questions from the 2023 resit, 2024, 2025 and 2025 resit papers. The questions and options are copied exactly from the papers. The answers and explanations are worked out by Claude, since there are no official keys in your folder. In the exam each is worth 2 marks with no negative marking, so never leave one blank.</p>
+    <h1>Past-paper MCQ drill</h1><p class="lede">Questions from the 2023 resit, 2024, 2025 and 2025 resit papers, plus the posted sample MCQ paper. The questions and options are copied from the papers (figures described in words). For the past papers the answers and explanations are worked out by Claude, since there are no official keys; the sample paper's answers follow its posted key. In the exam each is worth 2 marks with no negative marking, so never leave one blank.</p>
   </div></div><main style="--mc:var(${m.color})"><div class="wrap">
   <div class="drill-bar"><label for="dfilter" class="small">Topic</label><select id="dfilter"><option value="all">All topics (${c.mcq.length})</option>${used.map(id=>`<option value="${id}" ${filt===id?"selected":""}>${esc(titles[id]||id)} (${c.mcq.filter(q=>q.t===id).length})</option>`).join("")}</select>
   <button class="btn small" id="dreset">Reset answers</button><span class="score" id="dscore"></span></div>
