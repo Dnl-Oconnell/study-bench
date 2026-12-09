@@ -180,4 +180,45 @@ add("filters", {src:"2019 Resit, Q5 (25 marks)", see:[0,2,5], q:R`(a) How is the
   <p><b>(d)</b> $H(3) = 1/(1+15j)$: $|H| = 1/\sqrt{226} = 0.0665$ (−23.5 dB), so reduced by about 93%; $\phi = -\tan^{-1}15 = -86.2°$ (−1.50 rad).</p>`,
   ans:"(c) 0–0.2 rad/s; (d) ×0.0665 (−23.5 dB), −86.2°", prov:"Worked by Claude from an unofficial worked solution; no official solution is available. Numbers checked in code."});
 
+/* ---- 2026 Exam (Semester 1 2025/26, MEC1015): written questions. No official solution; worked by Claude, numbers checked in code. ---- */
+add("confidence", {src:"2026 Exam, Q1(a)–(d) (20 marks)", see:[1,2], q:R`(a) When is a measurement error regarded as systematic and when as random? (b) How does one quote the value of a measurement that contains a random error? Explain each term. (c) When should the Student-t distribution be used with measurement data? (d) Ten readings of a voltage: 25.2, 25.7, 25.8, 25.8, 25.6, 25.3, 25.2, 25.7, 25.3, 25.1 V. Quote the voltage to 2 decimal places with 95% confidence.`,
+  hint:"(d) n = 10 is small, so use t with ν = 9 at 95% (two-sided), and the standard deviation with n − 1.",
+  sol:R`<p><b>(a)</b> <b>Systematic</b>: the error is consistent, the same size and sign every time under the same conditions (a bias, e.g. a zero offset or calibration fault), so repeating the reading doesn't reveal or reduce it. <b>Random</b>: the error varies unpredictably from reading to reading, scattering both sides of the true value, so it shows up as spread and is reduced by averaging.</p>
+  <p><b>(b)</b> $x = \bar x \pm z\dfrac{\sigma_{n-1}}{\sqrt n}$ (or $t$ in place of $z$ for small samples), with the confidence level stated. $\bar x$ is the best estimate (the mean); $\sigma_{n-1}$ the sample standard deviation; $\sigma_{n-1}/\sqrt n$ the standard error of the mean; $z$ (or $t$) sets the width of the interval for the chosen probability, e.g. 1.96 for 95%.</p>
+  <p><b>(c)</b> When the sample is small (fewer than about 30 readings), so $\sigma_{n-1}$ is a poor estimate of the true σ. The t-distribution widens the interval to allow for that, using $\nu = n-1$ degrees of freedom; as $n$ grows, $t \to z$.</p>
+  <p><b>(d)</b> $\bar V = 25.47$ V, $\sigma_{n-1} = 0.275$ V, $n = 10$, $t_{9,\,95\%} = 2.262$.</p>
+  $$w = t\frac{\sigma_{n-1}}{\sqrt n} = 2.262\times\frac{0.275}{\sqrt{10}} = 0.197\ \text{V}$$
+  <p>$V = 25.47 \pm 0.20$ V (95% confidence).</p>`,
+  ans:"(d) V = 25.47 ± 0.20 V (95%)", prov:"Worked by Claude; no solution is available. Numbers checked in code."});
+add("propagation", {src:"2026 Exam, Q1(e)–(f) (10 marks)", see:[1,2,3], q:R`(e) The voltage from the previous part ($V = 25.47 \pm 0.20$ V, 95%) drops across a resistor of $20 \pm 3$ Ω (95%). Calculate the power, $P = V^2/R$, and quote it to 95% confidence. (f) What steps could improve the accuracy of the result in (e), and which is most beneficial? Explain.`,
+  hint:"Root-sum-square of the partial-derivative contributions. Compare the two contributions to see which one to attack.",
+  sol:R`<p><b>(e)</b> $P = 25.47^2/20 = 32.4$ W.</p>
+  <p>$\dfrac{\partial P}{\partial V} = \dfrac{2V}{R} = 2.547$, so the voltage contribution is $2.547\times0.20 = 0.51$ W.</p>
+  <p>$\dfrac{\partial P}{\partial R} = -\dfrac{V^2}{R^2} = -1.622$, so the resistance contribution is $1.622\times3 = 4.87$ W.</p>
+  $$w_P = \sqrt{0.51^2 + 4.87^2} = 4.9\ \text{W}$$
+  <p>$P = 32.4 \pm 4.9$ W (95% confidence).</p>
+  <p><b>(f)</b> Options: take more voltage readings (the t-interval shrinks as $1/\sqrt n$, and $t$ falls toward 1.96), use a more precise voltmeter, or measure the resistance more accurately (or use a tighter-tolerance resistor). The <b>resistance</b> is by far the most beneficial: its contribution (4.87 W) is almost ten times the voltage's (0.51 W). Even a perfect voltage reading would leave $w_P \approx 4.9$ W, whereas measuring R to, say, ±0.3 Ω would cut $w_P$ to about 0.7 W.</p>`,
+  ans:"(e) P = 32.4 ± 4.9 W; (f) improve R: it dominates (4.87 W vs 0.51 W)", prov:"Worked by Claude; no solution is available. Numbers checked in code."});
+add("sinusoids", {src:"2026 Exam, Q2(a)–(c) (10 marks)", see:[1,2], q:R`$x(t) = A\cos(\omega t + \varphi)$. (a) What do $A$, $\omega$ and $\varphi$ represent? (b) How is the period found from this equation? (c) Sketch $x(t) = 3\cos(\pi t + \pi/4)$ over one period from $t = 0$, with the key values on the axes.`,
+  hint:"T = 2π/ω. Find where the argument πt + π/4 equals π (minimum), 3π/2 and π/2 (zeros), 2π (maximum).",
+  sol:R`<p><b>(a)</b> $A$: amplitude (peak value). $\omega$: angular frequency in rad/s ($= 2\pi f$). $\varphi$: phase (rad), which sets where in its cycle the wave is at $t = 0$; a positive $\varphi$ is a time advance of $\varphi/\omega$.</p>
+  <p><b>(b)</b> One cycle is when $\omega t$ advances by $2\pi$: $T = 2\pi/\omega$.</p>
+  <p><b>(c)</b> $\omega = \pi$ rad/s, so $T = 2$ s; amplitude 3; phase $+\pi/4$ is a 0.25 s advance.</p>
+  <table class="data num"><tr><th>t (s)</th><td>0</td><td>0.25</td><td>0.75</td><td>1.25</td><td>1.75</td><td>2</td></tr>
+  <tr><th>x(t)</th><td>2.12</td><td>0</td><td>−3</td><td>0</td><td>3</td><td>2.12</td></tr></table>
+  <p>Start at $3\cos(\pi/4) = 2.12$, fall through zero at 0.25 s to the minimum −3 at 0.75 s, back through zero at 1.25 s, up to +3 at 1.75 s, and back to 2.12 at 2 s.</p>`,
+  ans:"T = 2π/ω; for 3cos(πt + π/4): T = 2 s, x(0) = 2.12, min −3 at 0.75 s, max 3 at 1.75 s", prov:"Worked by Claude; no solution is available. Numbers checked in code."});
+add("fourier-series", {src:"2026 Exam, Q2(d)–(e) (12 marks)", see:[0,3], q:R`For $x(t) = 3\cos(\pi t + \pi/4)$: (d) represent it as a Fourier series and give the $A_n$ and $B_n$ terms (hint: $\cos(A+B) = \cos A\cos B - \sin A\sin B$). (e) Draw the signal on a Bode diagram.`,
+  hint:"Expand: only n = 1 survives, with fundamental ω = π rad/s. The Bode diagram plots Cₙ and the phase against frequency.",
+  sol:R`<p><b>(d)</b> $3\cos(\pi t + \pi/4) = 3\cos\frac\pi4\cos\pi t - 3\sin\frac\pi4\sin\pi t = 2.12\cos\pi t - 2.12\sin\pi t$.</p>
+  <p>With fundamental $\omega_0 = \pi$ rad/s: $A_0 = 0$, $A_1 = 3/\sqrt2 = 2.12$, $B_1 = -2.12$; all other $A_n$, $B_n = 0$.</p>
+  <p><b>(e)</b> $C_1 = \sqrt{A_1^2 + B_1^2} = 3$ and $\varphi_1 = \tan^{-1}(B_1/A_1) = -\pi/4$, so $x = 3\cos(\pi t - \varphi_1) = 3\cos(\pi t + \pi/4)$. Bode diagram: an amplitude plot with a single line of height <b>3</b> at <b>π rad/s</b> (0.5 Hz), and a phase plot with a single point of <b>+π/4 rad (45°)</b> at π rad/s. Nothing at any other frequency.</p>`,
+  ans:"A₁ = 2.12, B₁ = −2.12 (ω₀ = π); Bode: amplitude 3 and phase +π/4 at π rad/s only", prov:"Worked by Claude; no solution is available. Numbers checked in code."});
+add("sampling", {src:"2026 Exam, Q2(f) (8 marks)", see:[5,6], q:R`$x(t) = 3\cos(\pi t + \pi/4)$ is sampled at $6\pi$ rad/s. Draw the Bode chart of the sampled signal from 0 up to $3\pi$ rad/s, and explain why the values appear in the chart.`,
+  hint:"Sampling copies the spectrum about every multiple of ωs. Where does each copy land, and what is ωs/2?",
+  sol:R`<p>Sampling replicates the signal's lines (at ±π rad/s) about every multiple of $\omega_s = 6\pi$: lines appear at $\pi$, $6\pi \pm \pi = 5\pi$ and $7\pi$, $12\pi\pm\pi$, and so on.</p>
+  <p>The chart only runs up to $3\pi = \omega_s/2$, the Nyquist frequency. The only line below it is the original at <b>π rad/s</b>: amplitude <b>3</b>, phase <b>+π/4</b>, the same as the continuous signal. The first image at $5\pi$ is above $3\pi$, so it is not shown.</p>
+  <p>Why: $\omega_s = 6\pi$ is more than twice the signal frequency ($2\pi$), so the Nyquist criterion is met and there is no aliasing. Above $\omega_s/2$ the sampled spectrum is just a mirror image (conjugate symmetry) of what is below it, so 0 to $3\pi$ holds all the information.</p>`,
+  ans:"Single line: amplitude 3, phase +π/4 at π rad/s; the 5π image is above the 3π Nyquist limit; no aliasing", prov:"Worked by Claude; no solution is available."});
+
 })();
